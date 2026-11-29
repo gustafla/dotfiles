@@ -44,6 +44,9 @@
             "session-lock && loginctl lock-session",
         },
         .{"wayland-pipewire-idle-inhibit"},
+
+        // Start one terminal instead of tabula rasa
+        .{"footclient"},
     },
 
     // .{ .name = []const u8, .size = u32 } or null

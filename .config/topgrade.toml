@@ -10,11 +10,11 @@ disable = [
   "lensfun",
   "node",
   "pip3",
+  "self_update",
   "stack",
   "vim",
   "zed",
 ]
-no_self_update = true
 
 # Additional git repositories to pull
 [git]

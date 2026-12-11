@@ -60,7 +60,7 @@ set $right l
 set $term footclient
 # Your preferred application launcher
 # Note: it's recommended that you pass the final command to sway
-set $menu bemenu-run --no-exec $menuargs | xargs swaymsg exec --
+set $menu bemenu-run -i --no-exec $menuargs | xargs swaymsg exec --
 
 ### Output configuration
 #

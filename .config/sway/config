@@ -65,7 +65,7 @@ set $menu bemenu-run -i --no-exec $menuargs | xargs swaymsg exec --
 ### Output configuration
 #
 # Keybind for configuring displays
-bindsym $mod+o exec nwg-displays
+bindsym $mod+o exec wdisplays
 # Set wallpaper
 output * bg ~/pictures/wallpaper fill
 # Allow tearing on all displays

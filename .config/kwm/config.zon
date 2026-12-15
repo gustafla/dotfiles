@@ -16,35 +16,8 @@
     // working direction of processes spawned by kwm
     .working_directory = .home,
 
-    .startup_cmds = .{
-        .{ "foot", "--server" },
-        .{ "mako", "--default-timeout", "5000", "--font", "Terminus 10" },
-        .{"/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"},
-
-        // @if(hostname=lamer)
-        .{ "kanshi", "-c", ".config/kanshi/config-lamer" },
-        // @elif(hostname=mehu)
-        .{ "kanshi", "-c", ".config/kanshi/config-mehu" },
-        // @elif(hostname=opi5max)
-        .{ "kanshi", "-c", ".config/kanshi/config-opi5max" },
-        // @else
-        .{"kanshi"},
-        // @endif
-
-        .{"poweralertd"},
-        .{ "dex", "-a" },
-
-        // swayidle
-        .{
-            "swayidle",                              "-w",
-            "before-sleep",                          "session-lock && loginctl lock-session",
-            "lock",                                  "session-lock",
-            "unlock",                                "wlopm --on '*'",
-            "timeout",                               "300",
-            "session-lock && loginctl lock-session",
-        },
-        .{"wayland-pipewire-idle-inhibit"},
-    },
+    // Don't use kwm's startup_cmds. Use river's init script instead.
+    .startup_cmds = .{},
 
     // .{ .name = []const u8, .size = u32 } or null
     .xcursor_theme = .{ .name = "Adwaita", .size = 24 },

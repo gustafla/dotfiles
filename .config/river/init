@@ -1,9 +1,24 @@
 #!/bin/sh
+mkdir -p "$HOME/.local/state"
+
 export XDG_CURRENT_DESKTOP=river:wlroots
 export XDG_SESSION_DESKTOP=river
 export XDG_SESSION_TYPE=wayland
 
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE
 
-mkdir -p "$HOME/.local/state"
+foot --server &
+mako --default-timeout 5000 --font Terminus 10 &
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+kanshi -c ".config/kanshi/config-$(hostname)" &
+poweralertd &
+dex -a &
+wayland-pipewire-idle-inhibit &
+
+swayidle -w \
+    before-sleep "session-lock && loginctl lock-session" \
+    lock "session-lock" \
+    unlock "wlopm --on '*'" \
+    timeout 300 "session-lock && loginctl lock-session" &
+
 i3status | systemd-cat --identifier=kwm kwm
